@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Belajar Bootstrap CSS</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background-color: #f0f5ff;
+            transition: 0.3s;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #0d6efd, #6ea8fe);
+            color: white;
+            padding: 60px 20px;
+            border-radius: 15px;
+        }
+
+        .card {
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-7px);
+        }
+
+        .dark-mode {
+            background-color: #212529;
+            color: white;
+        }
+
+        .dark-mode .card {
+            background-color: #343a40;
+            color: white;
+        }
+
+        .dark-mode .alert {
+            color: #212529;
+        }
+
+        #atas {
+            scroll-margin-top: 80px;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary sticky-top">
+    <div class="container">
+
+        <a class="navbar-brand fw-bold" href="#atas">
+            Belajar Bootstrap
+        </a>
+
+        <button class="navbar-toggler" type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#menu">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="menu">
+            <ul class="navbar-nav ms-auto">
+
+                <li class="nav-item">
+                    <a class="nav-link" href="#atas">Home</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="#materi">Materi</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="#kontak">Kontak</a>
+                </li>
+
+            </ul>
+
+            <button class="btn btn-light ms-lg-3 mt-2 mt-lg-0"
+                onclick="ubahMode()">
+                🌙 Mode
+            </button>
+        </div>
+
+    </div>
+</nav>
+
+
+<!-- HERO -->
+<div class="container mt-4" id="atas">
+
+    <div class="hero text-center shadow">
+
+        <h1 class="fw-bold">Selamat Datang!</h1>
+
+        <p>Belajar CSS Framework Bootstrap</p>
+
+        <button class="btn btn-light text-primary fw-bold"
+            onclick="mulaiBelajar()">
+            Mulai Belajar
+        </button>
+
+    </div>
+
+
+    <!-- ALERT -->
+    <div class="alert alert-success mt-4 text-center"
+        id="pesan">
+        Selamat datang di website belajar Bootstrap!
+    </div>
+
+
+    <!-- MATERI -->
+    <section id="materi" class="mt-5">
+
+        <h2 class="text-center fw-bold mb-4">
+            Materi Pembelajaran
+        </h2>
+
+        <div class="row g-4">
+
+            <!-- HTML -->
+            <div class="col-12 col-md-6 col-lg-4">
+
+                <div class="card shadow h-100">
+
+                    <div class="card-body text-center">
+
+                        <h3 class="text-primary">HTML</h3>
+
+                        <p>
+                            HTML digunakan untuk membuat struktur
+                            halaman website.
+                        </p>
+
+                        <button class="btn btn-primary"
+                            onclick="tampilkanHTML()">
+                            Pelajari HTML
+                        </button>
+
+                    </div>
+                </div>
+            </div>
+
+
+            <!-- CSS -->
+            <div class="col-12 col-md-6 col-lg-4">
+
+                <div class="card shadow h-100">
+
+                    <div class="card-body text-center">
+
+                        <h3 class="text-success">CSS</h3>
+
+                        <p>
+                            CSS digunakan untuk mengatur warna,
+                            ukuran, dan tampilan website.
+                        </p>
+
+                        <button class="btn btn-success"
+                            onclick="tampilkanCSS()">
+                            Pelajari CSS
+                        </button>
+
+                    </div>
+                </div>
+            </div>
+
+
+            <!-- JAVASCRIPT -->
+            <div class="col-12 col-md-6 col-lg-4">
+
+                <div class="card shadow h-100">
+
+                    <div class="card-body text-center">
+
+                        <h3 class="text-warning">JavaScript</h3>
+
+                        <p>
+                            JavaScript digunakan untuk membuat
+                            website menjadi interaktif.
+                        </p>
+
+                        <button class="btn btn-warning"
+                            onclick="tampilkanJS()">
+                            Pelajari JavaScript
+                        </button>
+
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- HASIL KLIK -->
+    <div class="card shadow mt-4">
+
+        <div class="card-body text-center">
+
+            <h4>Informasi Materi</h4>
+
+            <p id="hasil">
+                Klik salah satu tombol materi untuk melihat informasi.
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <!-- KONTAK -->
+    <section id="kontak" class="text-center mt-5 mb-5">
+
+        <h2>Hubungi Kami</h2>
+
+        <p>Terima kasih sudah mengunjungi website ini.</p>
+
+        <button class="btn btn-primary"
+            onclick="hubungi()">
+            Klik Di Sini
+        </button>
+
+    </section>
+
+
+    <!-- KEMBALI KE ATAS -->
+    <div class="text-center mb-4">
+
+        <button class="btn btn-secondary"
+            onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
+            ↑ Kembali ke Atas
+        </button>
+
+    </div>
+
+</div>
+
+
+<!-- JAVASCRIPT -->
+<script>
+
+    function mulaiBelajar() {
+        document.getElementById("pesan").innerHTML =
+        "Ayo mulai belajar HTML, CSS, dan JavaScript!";
+
+        document.getElementById("materi").scrollIntoView({
+            behavior: "smooth"
+        });
+    }
+
+    function tampilkanHTML() {
+        document.getElementById("hasil").innerHTML =
+        "HTML adalah bahasa markup untuk membuat struktur website.";
+    }
+
+    function tampilkanCSS() {
+        document.getElementById("hasil").innerHTML =
+        "CSS digunakan untuk mengatur desain, warna, dan tampilan website.";
+    }
+
+    function tampilkanJS() {
+        document.getElementById("hasil").innerHTML =
+        "JavaScript digunakan untuk menambahkan interaksi dan fungsi pada website.";
+    }
+
+    function hubungi() {
+        alert("Terima kasih sudah mengunjungi website kami!");
+    }
+
+    function ubahMode() {
+        document.body.classList.toggle("dark-mode");
+    }
+
+</script>
+
+
+<!-- BOOTSTRAP JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
